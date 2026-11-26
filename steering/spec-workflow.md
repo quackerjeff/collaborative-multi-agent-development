@@ -227,6 +227,8 @@ When structuring groups, maximize parallelism:
 - Infrastructure before application code
 - Shared libraries/interfaces before consumers
 - Tests can often parallel with implementation if interfaces are defined first
+- **Use worktree isolation for parallel coders** — see `steering/agent-efficiency.md` for isolation rules and merge procedure
+- **Monitor agent context growth** — retire and replace agents approaching 250k tokens per `steering/agent-efficiency.md`
 
 ## Review Format (`review.md`)
 

@@ -24,7 +24,8 @@ Act as the `architect` role first. Read:
 3. `steering/testing.md`
 4. `steering/frontend-design.md`
 5. `steering/quality-engineering.md`
-6. `agents/architect.md`
+6. `steering/agent-efficiency.md`
+7. `agents/architect.md`
 
 Use the other role cards in `agents/` when delegating or switching modes:
 

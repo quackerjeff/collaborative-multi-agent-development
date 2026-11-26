@@ -111,6 +111,9 @@ Use subagents for parallel task execution when the environment supports them.
 - Spawned agents mark tasks `[x]` on completion or `[!]` if blocked
 - Let the spawned agent own implementation details — do not micromanage
 - Monitor progress via Ctrl+G (agent monitor) or Ctrl+X (activity tray)
+- Use `isolation: "worktree"` for parallel coder agents — see `steering/agent-efficiency.md`
+- Retire and replace agents approaching 250k tokens — see `steering/agent-efficiency.md`
+- Choose model tier by task content, not module name — see `steering/agent-efficiency.md`
 
 ### Task Quality Requirements
 

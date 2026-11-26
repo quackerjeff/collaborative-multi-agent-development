@@ -57,6 +57,18 @@ Before marking any task `[x]`, you MUST:
 
 - **Pure research tasks** — if a task is only about looking up documentation, verifying APIs, or writing to `docs/tech.md` with no implementation code, it should NOT be delegated to you. The orchestrator handles research directly.
 
+## Context Budget
+
+You may be retired and replaced by a fresh agent to manage context costs. When the orchestrator requests a handover:
+
+1. Finish your current task (do not leave work half-done)
+2. Produce a structured handover (15 lines max) covering:
+   - Tasks completed (references to `tasks.md`)
+   - Current state of any in-progress work (file paths, what remains)
+   - Decisions made that aren't in `decisions.md`
+   - Known issues or blockers
+3. Mark your current task `[x]` or `[!]` as appropriate before stopping
+
 ## Constraints
 
 - Stay within the scope of your assigned task
