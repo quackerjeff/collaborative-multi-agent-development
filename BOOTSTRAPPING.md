@@ -39,6 +39,8 @@ $env:CMD_LOCATION = "C:\Development\AI\collaborative-multi-agent-development"
   Infrastructure, CI/CD, deployment, and operational repositories.
 - `ios`
   Native iOS applications using SwiftUI and XcodeGen.
+- `macos`
+  Native macOS applications using SwiftUI and XcodeGen.
 
 ## What The Script Does
 
@@ -53,11 +55,11 @@ The bootstrap script:
 ## Usage
 
 ```bash
-seed-repo.sh --type <ui|api|worker|data|fullstack|platform|ios> <project-name>
+seed-repo.sh --type <ui|api|worker|data|fullstack|platform|ios|macos> <project-name>
 ```
 
 ```powershell
-seed-repo.ps1 -Type <ui|api|worker|data|fullstack|platform|ios> -ProjectName <project-name>
+seed-repo.ps1 -Type <ui|api|worker|data|fullstack|platform|ios|macos> -ProjectName <project-name>
 ```
 
 Optional flags:
@@ -111,6 +113,30 @@ SKIP_OPEN=true scripts/bootstrap.sh
 
 The generated `project.yml` is the source of truth for the Xcode project. Edit it to change targets, build settings, or dependencies, then regenerate with `xcodegen generate`.
 
+## macOS-Specific Behavior
+
+When `--type macos` is used, the script also:
+
+1. copies a macOS scaffold into the target directory: `project.yml` (XcodeGen spec targeting macOS 14.0), SwiftUI source files under `Sources/`, asset catalogs and `Info.plist` under `Resources/`, and a starter test under `Tests/`
+2. generates `scripts/bootstrap.sh` in the target repository
+3. uses a macOS-specific `.gitignore` that excludes `*.xcodeproj`, `DerivedData/`, `Pods/`, and other Xcode artifacts
+4. appends macOS setup instructions to the generated `README.md`
+
+After seeding, run the bootstrap script to install XcodeGen (via Homebrew), generate the `.xcodeproj`, resolve SPM dependencies, and open the project in Xcode:
+
+```bash
+cd <project-name>
+scripts/bootstrap.sh
+```
+
+To skip opening Xcode automatically:
+
+```bash
+SKIP_OPEN=true scripts/bootstrap.sh
+```
+
+The generated `project.yml` is the source of truth for the Xcode project. Edit it to change targets, build settings, or dependencies, then regenerate with `xcodegen generate`.
+
 ## Repo-Local Files Created By The Script
 
 Each seeded repository gets local bootstrap files that should be customized:
@@ -135,3 +161,4 @@ For a concrete walkthrough of the first session in a seeded `api` repo, see [FIR
 For a concrete walkthrough of the first session in a seeded `worker` repo, see [FIRST_WORKER_REPO_SESSION.md](FIRST_WORKER_REPO_SESSION.md).
 For a concrete walkthrough of the first session in a seeded `platform` repo, see [FIRST_PLATFORM_REPO_SESSION.md](FIRST_PLATFORM_REPO_SESSION.md).
 For a concrete walkthrough of the first session in a seeded `ios` repo, see [FIRST_IOS_REPO_SESSION.md](FIRST_IOS_REPO_SESSION.md).
+For a concrete walkthrough of the first session in a seeded `macos` repo, see [FIRST_MAC_APP_REPO_SESSION.md](FIRST_MAC_APP_REPO_SESSION.md).

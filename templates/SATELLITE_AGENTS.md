@@ -71,6 +71,7 @@ This repository does not own:
 
 ## Local Rules
 
+- Do not run `xcodegen generate`, `xcodegen`, or any command that recreates or regenerates the Xcode project (`.xcodeproj` or `.xcworkspace`) unless the user explicitly asks you to. The Xcode project may contain manual configuration that regeneration will destroy.
 - Do not guess service contracts. Verify owned APIs, events, schemas, and integration patterns first.
 - Do not change behavior in adjacent systems unless the active spec explicitly covers the cross-repo impact.
 - Do not treat this repo in isolation when the feature crosses boundaries. Document companion repos, contracts, and rollout dependencies in the active spec.

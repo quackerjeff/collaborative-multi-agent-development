@@ -4,7 +4,7 @@ set -euo pipefail
 usage() {
   cat <<'USAGE'
 Usage:
-  seed-repo.sh --type <ui|api|worker|data|fullstack|platform|ios> [--dest <directory>] [--no-git-init] <project-name>
+  seed-repo.sh --type <ui|api|worker|data|fullstack|platform|ios|macos> [--dest <directory>] [--no-git-init] <project-name>
 
 Environment:
   CMD_LOCATION   Path to the canonical Collaborative Multi-Agent Development repository.
@@ -76,6 +76,25 @@ copy_ios_scaffold() {
   chmod +x "$TARGET_DIR/scripts/bootstrap.sh"
 }
 
+copy_macos_scaffold() {
+  local macos_tmpl="$CMD_ROOT/templates/macos"
+
+  mkdir -p "$TARGET_DIR/Sources" "$TARGET_DIR/Tests" "$TARGET_DIR/Resources/Assets.xcassets/AppIcon.appiconset"
+
+  render_template "$macos_tmpl/project.yml.tmpl" "$TARGET_DIR/project.yml"
+  render_template "$macos_tmpl/Sources/App.swift.tmpl" "$TARGET_DIR/Sources/App.swift"
+  render_template "$macos_tmpl/Sources/ContentView.swift.tmpl" "$TARGET_DIR/Sources/ContentView.swift"
+  render_template "$macos_tmpl/Resources/Info.plist.tmpl" "$TARGET_DIR/Resources/Info.plist"
+  render_template "$macos_tmpl/Tests/ContentViewTests.swift.tmpl" "$TARGET_DIR/Tests/ContentViewTests.swift"
+
+  cp "$macos_tmpl/Resources/Assets.xcassets/Contents.json" "$TARGET_DIR/Resources/Assets.xcassets/Contents.json"
+  cp "$macos_tmpl/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json" "$TARGET_DIR/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json"
+
+  mkdir -p "$TARGET_DIR/scripts"
+  render_template "$macos_tmpl/bootstrap.sh.tmpl" "$TARGET_DIR/scripts/bootstrap.sh"
+  chmod +x "$TARGET_DIR/scripts/bootstrap.sh"
+}
+
 init_repo() {
   if [ "$DO_GIT_INIT" = "true" ]; then
     git -C "$TARGET_DIR" init >/dev/null
@@ -125,7 +144,7 @@ done
 }
 
 case "$REPO_TYPE" in
-  ui|api|worker|data|fullstack|platform|ios)
+  ui|api|worker|data|fullstack|platform|ios|macos)
     ;;
   *)
     fail "Unsupported repo type: $REPO_TYPE"
@@ -209,18 +228,71 @@ project.yml       XcodeGen project definition (source of truth)
 
 ### Regenerating the Xcode Project
 
-After editing `project.yml`, regenerate with:
+After editing `project.yml`, the user can regenerate with:
 
 ```bash
 xcodegen generate
 ```
+
+> **AI Agent Rule:** Do not run `xcodegen generate` or any command that recreates the `.xcodeproj` unless the user explicitly asks you to. The Xcode project may contain manual configuration (signing, capabilities, build phases) that regeneration will destroy.
 IOS_README
+fi
+
+if [ "$REPO_TYPE" = "macos" ]; then
+  copy_macos_scaffold
+
+  cat >> "$TARGET_DIR/README.md" <<'MACOS_README'
+
+## macOS Project Setup
+
+This is a SwiftUI project managed by [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+
+### Bootstrap
+
+Run the bootstrap script to install dependencies and generate the Xcode project:
+
+```bash
+scripts/bootstrap.sh
+```
+
+The bootstrap script will:
+1. Install Homebrew (if not present)
+2. Install XcodeGen (if not present)
+3. Generate the `.xcodeproj` from `project.yml`
+4. Resolve Swift Package Manager dependencies
+5. Open the project in Xcode
+
+To skip opening Xcode automatically:
+
+```bash
+SKIP_OPEN=true scripts/bootstrap.sh
+```
+
+### Project Structure
+
+```
+Sources/          SwiftUI application code
+Tests/            Unit tests
+Resources/        Info.plist, asset catalogs
+project.yml       XcodeGen project definition (source of truth)
+```
+
+### Regenerating the Xcode Project
+
+After editing `project.yml`, the user can regenerate with:
+
+```bash
+xcodegen generate
+```
+
+> **AI Agent Rule:** Do not run `xcodegen generate` or any command that recreates the `.xcodeproj` unless the user explicitly asks you to. The Xcode project may contain manual configuration (signing, capabilities, build phases) that regeneration will destroy.
+MACOS_README
 fi
 
 init_repo
 
 printf 'Seeded %s repository at %s\n' "$REPO_TYPE" "$TARGET_DIR"
 printf 'Next: replace placeholders in AGENTS.md and SYSTEM_CONTEXT.md\n'
-if [ "$REPO_TYPE" = "ios" ]; then
+if [ "$REPO_TYPE" = "ios" ] || [ "$REPO_TYPE" = "macos" ]; then
   printf 'Then: run scripts/bootstrap.sh to generate the Xcode project\n'
 fi

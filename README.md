@@ -63,6 +63,8 @@ For a concrete prompt flow after seeding a frontend repo, see [FIRST_UI_REPO_SES
 For a concrete prompt flow after seeding an API repo, see [FIRST_API_REPO_SESSION.md](FIRST_API_REPO_SESSION.md).
 For a concrete prompt flow after seeding a worker repo, see [FIRST_WORKER_REPO_SESSION.md](FIRST_WORKER_REPO_SESSION.md).
 For a concrete prompt flow after seeding a platform repo, see [FIRST_PLATFORM_REPO_SESSION.md](FIRST_PLATFORM_REPO_SESSION.md).
+For a concrete prompt flow after seeding an iOS repo, see [FIRST_IOS_REPO_SESSION.md](FIRST_IOS_REPO_SESSION.md).
+For a concrete prompt flow after seeding a macOS repo, see [FIRST_MAC_APP_REPO_SESSION.md](FIRST_MAC_APP_REPO_SESSION.md).
 For a step-gated GitHub pull request review workflow, see [HOW_TO_PR_REVIEW.md](HOW_TO_PR_REVIEW.md).
 
 ## Quick Start
@@ -128,6 +130,8 @@ See [docs/integration.md](docs/integration.md) for detailed integration informat
 ├── integrations/            # Harness-specific adapters (e.g., opencode/agents/)
 ├── BOOTSTRAPPING.md
 ├── FIRST_API_REPO_SESSION.md
+├── FIRST_IOS_REPO_SESSION.md
+├── FIRST_MAC_APP_REPO_SESSION.md
 ├── FIRST_PLATFORM_REPO_SESSION.md
 ├── FIRST_UI_REPO_SESSION.md
 ├── FIRST_WORKER_REPO_SESSION.md
